@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Premier Zone</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+        }
+
+        h1, h2 {
+            text-align: center;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 90%;
+            margin: 20px auto;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Premier Zone</h1>
+
+<!-- ================= FURNIZORI ================= -->
+<h2>Furnizori</h2>
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Nume</th>
+        <th>Stare</th>
+        <th>Oraș</th>
+    </tr>
+    </thead>
+    <tbody id="furnizoriTable"></tbody>
+</table>
+
+<!-- ================= COMPONENTE ================= -->
+<h2>Componente</h2>
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Nume</th>
+        <th>Culoare</th>
+        <th>Masa</th>
+        <th>Oraș</th>
+    </tr>
+    </thead>
+    <tbody id="componenteTable"></tbody>
+</table>
+
+<!-- ================= PROIECTE ================= -->
+<h2>Proiecte</h2>
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Nume</th>
+        <th>Oraș</th>
+    </tr>
+    </thead>
+    <tbody id="proiecteTable"></tbody>
+</table>
+
+<!-- ================= LIVRARI ================= -->
+<h2>Livrări</h2>
+<table>
+    <thead>
+    <tr>
+        <th>ID Furnizor</th>
+        <th>ID Componentă</th>
+        <th>ID Proiect</th>
+        <th>Cantitate</th>
+        <th>UM</th>
+    </tr>
+    </thead>
+    <tbody id="livrariTable"></tbody>
+</table>
+
+<script>
+    // ================= FURNIZORI =================
+    fetch("http://localhost:8080/api/v1/all/furnizori")
+        .then(r => r.json())
+        .then(data => {
+            const t = document.getElementById("furnizoriTable");
+            data.forEach(f => {
+                t.innerHTML += `
+                    <tr>
+                        <td>${f.idf}</td>
+                        <td>${f.numef}</td>
+                        <td>${f.stare ?? ""}</td>
+                        <td>${f.oras ?? ""}</td>
+                    </tr>`;
+            });
+        });
+
+    // ================= COMPONENTE =================
+    fetch("http://localhost:8080/api/v1/all/componente")
+        .then(r => r.json())
+        .then(data => {
+            const t = document.getElementById("componenteTable");
+            data.forEach(c => {
+                t.innerHTML += `
+                    <tr>
+                        <td>${c.idc}</td>
+                        <td>${c.numec}</td>
+                        <td>${c.culoare ?? ""}</td>
+                        <td>${c.masa ?? ""}</td>
+                        <td>${c.oras ?? ""}</td>
+                    </tr>`;
+            });
+        });
+
+    // ================= PROIECTE =================
+    fetch("http://localhost:8080/api/v1/all/proiecte")
+        .then(r => r.json())
+        .then(data => {
+            const t = document.getElementById("proiecteTable");
+            data.forEach(p => {
+                t.innerHTML += `
+                    <tr>
+                        <td>${p.idp}</td>
+                        <td>${p.numep}</td>
+                        <td>${p.oras ?? ""}</td>
+                    </tr>`;
+            });
+        });
+
+    // ================= LIVRARI =================
+    fetch("http://localhost:8080/api/v1/all/livrari")
+        .then(r => r.json())
+        .then(data => {
+            const t = document.getElementById("livrariTable");
+            data.forEach(l => {
+                t.innerHTML += `
+                    <tr>
+                        <td>${l.idf}</td>
+                        <td>${l.idc}</td>
+                        <td>${l.idp}</td>
+                        <td>${l.cantitate ?? ""}</td>
+                        <td>${l.um ?? ""}</td>
+                    </tr>`;
+            });
+        });
+</script>
+
+</body>
+</html>
